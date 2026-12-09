@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Clean and streamlined. One plain typeface, calm neutral greys, hairlines, and a soft rounded highlight for whatever is
+   selected. No decoration: the only strong colour on screen is the user's own metadata, plus one amber signal for work
+   in progress and things due today. People are circles and agents are squares, everywhere.
+   The sign-in page is the one exception: it is a title card and keeps its own black-and-cream palette (.titlecard). */
+:root {
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --side: #f6f6f7;
+  --raised: #ffffff;
+  --well: #ffffff;
+  --hover: rgba(15, 15, 20, 0.045);
+  --active: rgba(15, 15, 20, 0.08);
+  --line: #ebebee;
+  --line-2: #dadade;
+  --ink: #1b1b1f;
+  --ink-2: #55555d;
+  --ink-3: #8c8c95;
+  --accent: #e9950f;
+  --accent-ink: #1a1004;
+  --accent-text: #a26200;
+  --accent-soft: rgba(233, 149, 15, 0.14);
+  --danger: #d1361f;
+  --ok: #1f8a4f;
+  --warn: #a86400;
+  --info: #2a61d8;
+  --ring: #1b1b1f;
+  --glow: rgba(233, 149, 15, 0.2);
+  --shadow-pop: 0 0 0 1px rgba(15, 15, 20, 0.08), 0 12px 32px -10px rgba(15, 15, 20, 0.22), 0 2px 6px -2px rgba(15, 15, 20, 0.08);
+  --shadow-panel: -1px 0 0 var(--line), -18px 0 40px -24px rgba(15, 15, 20, 0.16);
+
+  --c-gray-bg: #ececef; --c-gray-fg: #55555d; --c-gray-dot: #8c8c95;
+  --c-brown-bg: #efe4d8; --c-brown-fg: #6b4a2b; --c-brown-dot: #a9744a;
+  --c-orange-bg: #fbe3d0; --c-orange-fg: #9a4a0e; --c-orange-dot: #ea7b26;
+  --c-amber-bg: #faeec6; --c-amber-fg: #7a5600; --c-amber-dot: #d99c0a;
+  --c-green-bg: #d8f0e0; --c-green-fg: #1f6b3c; --c-green-dot: #2f9f5f;
+  --c-teal-bg: #d0efec; --c-teal-fg: #14645f; --c-teal-dot: #1fa39a;
+  --c-blue-bg: #d9e7fb; --c-blue-fg: #1f4f9c; --c-blue-dot: #3b82e6;
+  --c-indigo-bg: #e1e1fb; --c-indigo-fg: #3a3a9e; --c-indigo-dot: #6466e9;
+  --c-purple-bg: #ecdffa; --c-purple-fg: #6a2fa0; --c-purple-dot: #9b59d0;
+  --c-pink-bg: #fbdeea; --c-pink-fg: #9c2a5e; --c-pink-dot: #e0569a;
+  --c-red-bg: #fbded9; --c-red-fg: #a32a1e; --c-red-dot: #e04a3a;
+}
+
+.dark {
+  --paper: #1a1a1c;
+  --surface: #202023;
+  --side: #151517;
+  --raised: #2a2a2e;
+  --well: #141416;
+  --hover: rgba(255, 255, 255, 0.05);
+  --active: rgba(255, 255, 255, 0.09);
+  --line: #2a2a2e;
+  --line-2: #3a3a40;
+  --ink: #ececef;
+  --ink-2: #b1b1b8;
+  --ink-3: #7d7d86;
+  --accent: #ffb24a;
+  --accent-ink: #1a1004;
+  --accent-text: #f0a94a;
+  --accent-soft: rgba(255, 178, 74, 0.12);
+  --danger: #ff6b5e;
+  --ok: #6fcf97;
+  --warn: #ffb24a;
+  --info: #7fb2ff;
+  --ring: #ececef;
+  --glow: rgba(255, 178, 74, 0.3);
+  --shadow-pop: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 44px -10px rgba(0, 0, 0, 0.7), 0 2px 8px -2px rgba(0, 0, 0, 0.5);
+  --shadow-panel: -1px 0 0 var(--line), -24px 0 48px -24px rgba(0, 0, 0, 0.55);
+
+  --c-gray-bg: #2e2e33; --c-gray-fg: #c6c6cc; --c-gray-dot: #8a8a93;
+  --c-brown-bg: #3a2d21; --c-brown-fg: #e0c2a3; --c-brown-dot: #b98a62;
+  --c-orange-bg: #44290f; --c-orange-fg: #f7b683; --c-orange-dot: #ee8a3d;
+  --c-amber-bg: #40320a; --c-amber-fg: #f0ce6a; --c-amber-dot: #e0ad22;
+  --c-green-bg: #173524; --c-green-fg: #86d9a6; --c-green-dot: #45b574;
+  --c-teal-bg: #113634; --c-teal-fg: #7ad8d0; --c-teal-dot: #2bb3a9;
+  --c-blue-bg: #172c4d; --c-blue-fg: #93bdf8; --c-blue-dot: #4f93f0;
+  --c-indigo-bg: #26265a; --c-indigo-fg: #b3b4f8; --c-indigo-dot: #777af0;
+  --c-purple-bg: #35204d; --c-purple-fg: #d2a8f2; --c-purple-dot: #a86ddb;
+  --c-pink-bg: #47192f; --c-pink-fg: #f5a3c7; --c-pink-dot: #e868a8;
+  --c-red-bg: #4a1b16; --c-red-fg: #f7a096; --c-red-dot: #ea5d4e;
+}
+
+/* The sign-in page: a film title card, in its own palette. */
+.titlecard {
+  --paper: #f5f1e8;
+  --surface: #fbf8f1;
+  --well: #fffdf8;
+  --hover: rgba(20, 19, 15, 0.055);
+  --active: rgba(20, 19, 15, 0.1);
+  --line: #ddd6c6;
+  --line-2: #c7bfad;
+  --ink: #14130f;
+  --ink-2: #4f4a40;
+  --ink-3: #7d7668;
+  --accent-text: #9a5b00;
+  --ring: #14130f;
+}
+.dark .titlecard {
+  --paper: #070707;
+  --surface: #0d0d0c;
+  --well: #0a0a09;
+  --hover: rgba(243, 237, 226, 0.06);
+  --active: rgba(243, 237, 226, 0.105);
+  --line: #1d1c1a;
+  --line-2: #2e2c28;
+  --ink: #f3ede2;
+  --ink-2: #b1aa9d;
+  --ink-3: #7a7468;
+  --accent-text: #ffb24a;
+  --ring: #f3ede2;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Michroma", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-side: var(--side);
+  --color-raised: var(--raised);
+  --color-well: var(--well);
+  --color-hover: var(--hover);
+  --color-active: var(--active);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-info: var(--info);
+
+  --shadow-pop: var(--shadow-pop);
+  --shadow-panel: var(--shadow-panel);
+
+  --animate-pop: pop 0.13s cubic-bezier(0.2, 0.9, 0.3, 1);
+  --animate-fade: fade 0.16s ease-out;
+  --animate-slide-in: slide-in 0.22s cubic-bezier(0.2, 0.9, 0.25, 1);
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes pop { from { opacity: 0; transform: translateY(-3px) scale(0.985); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes slide-in { from { opacity: 0.4; transform: translateX(28px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes tick { from { stroke-dashoffset: 12; } to { stroke-dashoffset: 0; } }
+@keyframes pulse-soft { 50% { opacity: 0.45; } }
+
+@layer base {
+  html, body, #root { height: 100%; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior: none;
+  }
+  ::selection { background: color-mix(in oklab, var(--info) 30%, transparent); }
+  :focus { outline: none; }
+  :focus-visible { outline: 1.5px solid var(--ring); outline-offset: 2px; border-radius: 5px; }
+  button, [role="button"], summary, label[for], select { cursor: pointer; }
+  button:disabled { cursor: default; }
+  input, textarea, select, button { font: inherit; color: inherit; letter-spacing: inherit; }
+  input::placeholder, textarea::placeholder { color: var(--ink-3); }
+  a { color: inherit; }
+  * { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-[8px] px-3 text-[13px] font-medium whitespace-nowrap select-none;
+    @apply border border-line-2 bg-transparent text-ink transition-colors duration-100;
+    @apply hover:bg-hover active:bg-active disabled:opacity-45 disabled:hover:bg-transparent;
+  }
+  .btn-primary {
+    @apply border-transparent bg-ink text-paper hover:bg-ink hover:opacity-90 active:opacity-80 disabled:hover:bg-ink disabled:hover:opacity-45;
+  }
+  .btn-ghost { @apply border-transparent bg-transparent text-ink-2 hover:bg-hover hover:text-ink disabled:hover:bg-transparent; }
+  .btn-danger { @apply border-transparent bg-danger text-white hover:bg-danger hover:opacity-90; }
+  .btn-sm { @apply h-7 rounded-[7px] px-2.5 text-[12.5px]; }
+  .btn-lg { @apply h-11 px-5 text-[14px]; }
+  .icon-btn {
+    @apply inline-flex size-7 shrink-0 items-center justify-center rounded-[6px] text-ink-3 transition-colors duration-100;
+    @apply hover:bg-hover hover:text-ink active:bg-active disabled:opacity-40;
+  }
+  .icon-btn[data-state="open"], .btn-ghost[data-state="open"] { @apply bg-active text-ink; }
+
+  .field {
+    @apply h-8 w-full rounded-[8px] border border-line-2 bg-well px-2.5 text-[13px] text-ink transition-[border-color,box-shadow] duration-100;
+    @apply hover:border-ink-3 focus:border-ink-3 focus:shadow-[0_0_0_3px_var(--hover)];
+  }
+  textarea.field { @apply h-auto py-2 leading-normal; }
+  .label { @apply text-[12px] font-medium text-ink-3; }
+
+  /* Above dialogs (60, 61), so a menu opened from inside a dialog is not hidden behind it. Below tooltips (70) and toasts (80). */
+  .pop, .menu {
+    @apply z-[65] rounded-[10px] bg-raised text-ink shadow-pop outline-none;
+    animation: var(--animate-pop);
+    transform-origin: var(--radix-popper-transform-origin);
+  }
+  .menu { @apply min-w-[200px] p-1; max-height: min(var(--radix-popper-available-height, 70vh), 460px); overflow-y: auto; }
+  .menu-item {
+    @apply relative flex h-[30px] cursor-default items-center gap-2 rounded-[6px] px-2 text-[13px] text-ink outline-none select-none;
+    @apply data-[highlighted]:bg-hover data-[disabled]:opacity-40 data-[state=open]:bg-hover;
+  }
+  .menu-item[data-danger] { @apply text-danger; }
+  .menu-item > svg:first-child { @apply size-[15px] shrink-0 text-ink-3; }
+  .menu-item[data-danger] > svg:first-child { @apply text-danger; }
+  .menu-label { @apply px-2 pt-2 pb-1 text-[12px] font-medium text-ink-3; }
+  .menu-sep { @apply -mx-1 my-1 h-px bg-line; }
+
+  /* A property value: a dot of the option's own colour, then its name in plain text. */
+  .chip {
+    @apply inline-flex h-[20px] max-w-[180px] shrink-0 items-center gap-1.5 text-[12.5px] leading-none whitespace-nowrap text-ink-2;
+  }
+  .chip::before { content: ""; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--dot, var(--c-gray-dot)); }
+  .chip > span { @apply truncate; }
+  .chip-plain { @apply inline-flex h-[20px] shrink-0 items-center gap-1.5 text-[12.5px] leading-none text-ink-2; }
+
+  .kbd {
+    @apply inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-[4px] border border-line-2 px-1 font-mono text-[10.5px] text-ink-3;
+  }
+  .hairline { @apply h-px w-full bg-line; }
+  .section-title { @apply text-[12px] font-medium text-ink-3; }
+  /* Small quiet text: a count, a note beside a title. */
+  .cap { @apply text-[12px] text-ink-3; }
+  /* A heading inside the app: the same typeface, a little heavier. */
+  .display { font-weight: 600; letter-spacing: -0.015em; }
+  /* The product's name, set in its own wide face. Used for the name only, and on the sign-in page. */
+  .wordmark { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.05em; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+[data-color="gray"] { --chip-bg: var(--c-gray-bg); --chip-fg: var(--c-gray-fg); --dot: var(--c-gray-dot); }
+[data-color="brown"] { --chip-bg: var(--c-brown-bg); --chip-fg: var(--c-brown-fg); --dot: var(--c-brown-dot); }
+[data-color="orange"] { --chip-bg: var(--c-orange-bg); --chip-fg: var(--c-orange-fg); --dot: var(--c-orange-dot); }
+[data-color="amber"] { --chip-bg: var(--c-amber-bg); --chip-fg: var(--c-amber-fg); --dot: var(--c-amber-dot); }
+[data-color="green"] { --chip-bg: var(--c-green-bg); --chip-fg: var(--c-green-fg); --dot: var(--c-green-dot); }
+[data-color="teal"] { --chip-bg: var(--c-teal-bg); --chip-fg: var(--c-teal-fg); --dot: var(--c-teal-dot); }
+[data-color="blue"] { --chip-bg: var(--c-blue-bg); --chip-fg: var(--c-blue-fg); --dot: var(--c-blue-dot); }
+[data-color="indigo"] { --chip-bg: var(--c-indigo-bg); --chip-fg: var(--c-indigo-fg); --dot: var(--c-indigo-dot); }
+[data-color="purple"] { --chip-bg: var(--c-purple-bg); --chip-fg: var(--c-purple-fg); --dot: var(--c-purple-dot); }
+[data-color="pink"] { --chip-bg: var(--c-pink-bg); --chip-fg: var(--c-pink-fg); --dot: var(--c-pink-dot); }
+[data-color="red"] { --chip-bg: var(--c-red-bg); --chip-fg: var(--c-red-fg); --dot: var(--c-red-dot); }
+
+/* The notes editor. */
+.notes { @apply text-[14px] leading-[1.6] text-ink; }
+.notes .tiptap { @apply min-h-[120px] outline-none; }
+/* The soft edge at the bottom of folded notes. It ends in the box's own colour: paper at 60% over the panel. */
+.notes-fade { background: linear-gradient(to top, color-mix(in srgb, var(--paper) 60%, var(--surface)) 10%, transparent); }
+.notes .tiptap > * + * { margin-top: 0.55em; }
+.notes h1 { @apply mt-4 text-[20px] leading-snug font-semibold; }
+.notes h2 { @apply mt-4 text-[16.5px] leading-snug font-semibold; }
+.notes h3 { @apply mt-3 text-[14.5px] font-semibold; }
+.notes a { @apply cursor-pointer underline decoration-ink-3 underline-offset-[3px] hover:decoration-ink; color: var(--ink); }
+.notes ul { @apply list-disc pl-5; }
+.notes ol { @apply list-decimal pl-5; }
+.notes li > p { margin: 0; }
+.notes li + li { margin-top: 0.2em; }
+.notes ul[data-type="taskList"] { @apply list-none pl-0; }
+.notes ul[data-type="taskList"] > li { @apply flex items-start gap-2; }
+.notes ul[data-type="taskList"] > li > label { @apply mt-[3px] shrink-0; }
+.notes ul[data-type="taskList"] > li > div { @apply min-w-0 flex-1; }
+.notes ul[data-type="taskList"] > li[data-checked="true"] > div { @apply text-ink-3 line-through; }
+.notes input[type="checkbox"] { accent-color: var(--ink); width: 14px; height: 14px; }
+.notes blockquote { @apply border-l-2 border-line-2 pl-3 text-ink-2; }
+.notes code { @apply rounded-[4px] bg-hover px-1 py-[1px] font-mono text-[12.5px]; }
+.notes pre { @apply overflow-x-auto rounded-[8px] bg-hover p-3 font-mono text-[12.5px] leading-relaxed; }
+.notes pre code { @apply bg-transparent p-0; }
+.notes hr { @apply my-4 border-line; }
+.notes p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  @apply pointer-events-none float-left h-0 text-ink-3;
+}
+
+/* Drag and drop markers on task rows. */
+.drop-before { box-shadow: inset 0 2px 0 0 var(--info); }
+.drop-after { box-shadow: inset 0 -2px 0 0 var(--info); }
+.drop-inside { background: var(--hover) !important; box-shadow: inset 0 0 0 1.5px var(--info); }
+
+/* Google's button sits in an iframe; give it room and keep the page from jumping while it loads. */
+.gsi-slot { min-height: 44px; display: flex; justify-content: center; color-scheme: light; }

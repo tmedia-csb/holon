@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.netlify/
+.env
+.env.*
+.secrets/
+*.log
+.DS_Store
+deno.lock
+.local-data*/
+!.env.example
+dist-server/
+data/

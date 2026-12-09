@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <style>
+    .c { fill: #0c0e12 } .s { fill: #e9a510 }
+    @media (prefers-color-scheme: dark) { .c { fill: #eef0f3 } .s { fill: #f5b82e } }
+  </style>
+  <rect class="s" x="0.6" y="6.4" width="11.2" height="11.2" rx="1"/>
+  <circle class="c" cx="17.1" cy="12" r="6.32"/>
+</svg>
