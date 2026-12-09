@@ -8,7 +8,7 @@ assign it to a person, and the agent does it through the same API the app runs o
 - **Custom properties.** Add your own fields: text, number, select, multi-select, date, checkbox, URL and person.
   Subtasks inherit their parent's values unless they set their own.
 - **Templates** stamp a set of property values, a title and defaults onto a new task, from a nested menu.
-- **Saved views** are filters you keep: list, board or calendar, grouped and sorted. Views nest four levels, and a child
+- **Saved views** are filters you keep, shown as a list or a board, grouped and sorted. Views nest four levels, and a child
   view narrows its parent.
 - **Repeating tasks** either make a fresh copy for the next date or reopen the same task.
 - **Sharing.** Tasks are private to the person who made them until shared with named people or the whole workspace.
